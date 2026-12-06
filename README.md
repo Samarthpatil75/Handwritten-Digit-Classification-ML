@@ -1,104 +1,192 @@
-\# Handwritten Digit Classification using KNN
+# 🔢 Handwritten Digit Classification using Machine Learning
 
+## 📌 1. Project Overview
 
+This project focuses on building a **Handwritten Digit Classification System** using Machine Learning.
 
-\## Project Overview
+The objective is to train a machine learning model that can recognize handwritten digits (0–9) from image pixel data.
 
-This project implements a handwritten digit classification system using Python and Machine Learning. It uses the Scikit-learn Digits dataset to recognize handwritten digits from 0 to 9.
+The project uses the built-in Digits dataset provided by Scikit-learn and implements the **K-Nearest Neighbours (KNN)** classification algorithm.
 
+This project was completed as part of **Week 1 of my Machine Learning Engineering Internship at SkillMe**.
 
+## 🎯 2. Project Objectives
 
-\## Technologies Used
+- Understand how digital images are represented using pixel values.
+- Load and explore a handwritten digit dataset.
+- Understand features (X) and labels (y).
+- Perform training and testing data separation.
+- Implement a K-Nearest Neighbours classifier.
+- Evaluate model performance using accuracy.
+- Compare different K values.
+- Visualize actual and predicted classifications.
 
-\- Python
+## 🛠️ 3. Technologies Used
 
-\- Jupyter Notebook
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| NumPy | Numerical operations |
+| Pandas | Data manipulation |
+| Matplotlib | Data visualization |
+| Scikit-learn | Machine Learning |
+| Jupyter Notebook | Development environment |
 
-\- NumPy
+## 📊 4. Dataset Information
 
-\- Pandas
+**Dataset:** Scikit-learn Digits Dataset
 
-\- Matplotlib
+The dataset contains handwritten digit images representing numbers from 0 to 9.
 
-\- Scikit-learn
+| Attribute | Details |
+|---|---|
+| Total Images | 1797 |
+| Image Dimensions | 8 × 8 pixels |
+| Features per Image | 64 |
+| Classes | 10 (0–9) |
+| Data Type | Numerical pixel values |
 
+Each image is represented as a grid of 8 rows and 8 columns. These 64 pixel values are used as input features for the machine learning model.
 
+## ⚙️ 5. Project Workflow
 
-\## Dataset
+The project follows these machine learning steps:
 
-\- Dataset: Scikit-learn Digits Dataset
+1. Import required Python libraries.
+2. Load the handwritten digits dataset.
+3. Explore dataset dimensions and labels.
+4. Visualize the first 10 handwritten images.
+5. Separate features (X) and labels (y).
+6. Split the dataset into training and testing sets.
+7. Train the KNN classification model.
+8. Evaluate the model using test accuracy.
+9. Compare different K values.
+10. Visualize actual vs predicted results.
 
-\- Total Images: 1797
+## 🧠 6. Machine Learning Algorithm
 
-\- Image Dimensions: 8 × 8 pixels
+### K-Nearest Neighbours (KNN)
 
-\- Features: 64 pixel values per image
+KNN is a supervised machine learning algorithm used for classification.
 
-\- Classes: Digits 0–9
+It predicts the class of a new data point by identifying its nearest neighbours in the training dataset and selecting the majority class.
 
+### K Values Tested
 
+The following neighbour values were evaluated:
 
-\## Machine Learning Model
+- K = 1
+- K = 3
+- K = 5
+- K = 9
 
-K-Nearest Neighbours (KNN)
+The best-performing K value was selected based on test accuracy.
 
+## 📈 7. Model Evaluation
 
+The dataset was divided into training and testing subsets.
 
-The dataset was divided into:
+| Dataset | Percentage |
+|---|---:|
+| Training Data | 80% |
+| Testing Data | 20% |
 
-\- 80% Training Data
+**Random State:** 42
 
-\- 20% Testing Data
+### KNN Accuracy Comparison
 
+| K Value | Test Accuracy |
+|---|---|
+| 1 | 97.77% |
+| 3 | 98.33% |
+| 5 | 98.61% |
+| 9 | 98.05% |
 
+**Best K Value:** 5
 
-Random State: 42
+**Best Test Accuracy:** 98.61%
 
+## 📉 8. Visualizations
 
+The project includes the following visualizations:
 
-\## Experiments
+- First 10 handwritten digit images.
+- Accuracy comparison chart for different K values.
+- Actual vs predicted digit classification results.
 
-The model was evaluated using four different K values:
+These visualizations help understand the dataset and evaluate the model's performance.
 
-\- K = 1
+## 🚀 9. How to Run the Project
 
-\- K = 3
+### Step 1: Clone the repository
 
-\- K = 5
+```bash
+git clone https://github.com/Samarthpatil75/Week1-Handwritten-Digit-Classification.git
+```
 
-\- K = 9
+### Step 2: Navigate to the project directory
 
+```bash
+cd Week1-Handwritten-Digit-Classification
+```
 
+### Step 3: Install required libraries
 
-\## Results
+```bash
+pip install numpy pandas matplotlib scikit-learn jupyter
+```
 
-Best K Value: 5
+### Step 4: Start Jupyter Notebook
 
-Best Test Accuracy: 98.61%
+```bash
+jupyter notebook
+```
 
+### Step 5: Open the notebook
 
+Open `Week1_Handwritten_Digit_Classification.ipynb` and run all cells.
 
-\## Visualizations
+## 📁 10. Project Structure
 
-1\. First 10 handwritten digit images.
+```text
+Week1-Handwritten-Digit-Classification/
+│
+├── Week1_Handwritten_Digit_Classification.ipynb
+│
+└── README.md
+```
 
-2\. KNN accuracy comparison for different K values.
+## 🎓 11. Learning Outcomes
 
-3\. Actual vs Predicted digit visualization.
+Through this project, I gained practical experience in:
 
+- Understanding image data and pixel representation.
+- Working with NumPy arrays and Pandas DataFrames.
+- Exploring datasets using Matplotlib.
+- Understanding supervised machine learning.
+- Training and evaluating classification models.
+- Comparing model performance using different hyperparameters.
+- Working with Jupyter Notebook and GitHub.
 
+## 🏁 12. Conclusion
 
-\## Conclusion
+Successfully implemented a handwritten digit classification system using the K-Nearest Neighbours algorithm and Scikit-learn.
 
-The project demonstrates how a supervised machine learning algorithm can recognize handwritten digits using pixel-based image features. Different K values were evaluated to identify the best-performing KNN configuration.
+Experimented with different K values to identify the best-performing model configuration and evaluated its performance on unseen testing data.
 
+This project provided practical exposure to the fundamental machine learning workflow, including data loading, exploration, training, testing, evaluation and visualization.
 
+## 👨‍💻 Author
 
-\## Author
-
-Samarth Patil
-
-
+**Samarth Patil**
 
 Machine Learning Engineering Intern – SkillMe
 
+- GitHub: [@Samarthpatil75](https://github.com/Samarthpatil75)
+- Project Repository: [Handwritten Digit Classification](https://github.com/Samarthpatil75/Week1-Handwritten-Digit-Classification)
+
+---
+
+⭐ If you found this project interesting, consider giving the repository a star!
+
+#SkillMe #MachineLearning #Python #DataScience #ArtificialIntelligence
