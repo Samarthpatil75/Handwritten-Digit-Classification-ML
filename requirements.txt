@@ -1,0 +1,6 @@
+gradio==6.34.0
+numpy==2.4.1
+pillow==12.1.0
+scikit-learn==1.9.1
+joblib==1.6.0
+matplotlib==3.10.8
