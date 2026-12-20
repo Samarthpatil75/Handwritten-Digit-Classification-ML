@@ -11,15 +11,17 @@
 
 This project focuses on developing an end-to-end Handwritten Digit Recognition System using Machine Learning to recognize handwritten digits from 0 to 9.
 
-The project is being developed as part of my **Machine Learning Engineering Internship at SkillMe**.
+The project was developed as part of my **Machine Learning Engineering Internship at SkillMe**.
 
-The project demonstrates the complete machine learning workflow, from data exploration and model training to model evaluation, image preprocessing and interactive web application development.
+The project demonstrates the complete machine learning workflow, from data exploration and model training to model evaluation, image preprocessing, interactive web application development and performance optimization.
 
 - **Week 1:** Handwritten digit classification using K-Nearest Neighbours.
 - **Week 2:** Machine learning model comparison, cross-validation, feature scaling and MNIST classification.
-- **Week 3:** Development of an interactive Gradio web application using the trained MNIST model, real-world image preprocessing and application testing.
+- **Week 3:** Interactive Gradio web application development, real-world handwritten digit recognition and image preprocessing optimization.
 
-The selected Support Vector Classifier achieved **98.61% accuracy on the Scikit-learn Digits dataset and 96.35% accuracy on the MNIST dataset**.
+The selected Support Vector Classifier achieved **98.61% accuracy on the Scikit-learn Digits dataset, 96.35% accuracy on the MNIST dataset and 85% accuracy in the final real-world handwriting evaluation.**
+
+---
 
 ## 🏆 2. Project Highlights
 
@@ -30,10 +32,15 @@ The selected Support Vector Classifier achieved **98.61% accuracy on the Scikit-
 | Digits Test Accuracy | 98.61% |
 | MNIST Test Accuracy | 96.35% |
 | MNIST Training Samples | 10,000 |
-| Initial Real-World Accuracy | 70% |
+| Initial Real-World Accuracy | 70.00% |
+| Final Real-World Accuracy | **85.00%** |
+| Accuracy Improvement | +15 percentage points |
+| Relative Error Reduction | 50.00% |
 | Web Application Framework | Gradio |
 | Prediction Output | Top-3 Digits with Probabilities |
 | Model Serialization | Joblib |
+
+---
 
 ## 🎯 3. Project Objectives
 
@@ -50,9 +57,9 @@ The selected Support Vector Classifier achieved **98.61% accuracy on the Scikit-
 - Develop an interactive machine learning web application.
 - Process real-world handwritten digit images.
 - Display prediction probabilities.
-- Implement robust input validation and error handling.
-- Evaluate model performance on real-world handwritten samples.
-- Improve recognition accuracy through advanced image preprocessing.
+- Implement input validation and error handling.
+- Evaluate real-world model performance.
+- Improve recognition accuracy through iterative image preprocessing experiments.
 
 ## 🛠️ 4. Technologies Used
 
@@ -66,9 +73,8 @@ The selected Support Vector Classifier achieved **98.61% accuracy on the Scikit-
 | Joblib | Model serialization |
 | Gradio | Interactive web application development |
 | Pillow (PIL) | Image processing and transformation |
-| SciPy | Advanced image alignment and preprocessing |
+| SciPy | Experimental image alignment and preprocessing |
 | Jupyter Notebook | Model development and experimentation |
-| Visual Studio Code | Application development |
 | GitHub | Version control and project hosting |
 
 ## 📊 5. Dataset Information
@@ -89,6 +95,8 @@ The Scikit-learn Digits dataset was used for initial model development and compa
 ---
 
 ## 📅 6. Week 1 – Handwritten Digit Classification using KNN
+
+Week 1 focused on understanding the fundamentals of machine learning and implementing a handwritten digit classification system using the K-Nearest Neighbours algorithm.
 
 ### Project Workflow
 
@@ -198,7 +206,7 @@ Therefore, the SVC model without StandardScaler was selected as the final classi
 
 ## 📉 10. Final Model Evaluation
 
-The selected SVC model was trained on the complete training dataset and evaluated on the test dataset.
+The selected SVC model was trained on the complete Digits training dataset and evaluated on the test dataset.
 
 | Evaluation Metric | Result |
 |---|---:|
@@ -290,8 +298,10 @@ Prediction probabilities can also be obtained using:
 ```python
 probabilities = model.predict_proba(image)
 
-print("Confidence:", probabilities.max() * 100)
+print("Highest Class Probability:", probabilities.max() * 100)
 ```
+
+The input image should have the same pixel representation and normalization as the training dataset.
 
 The saved MNIST model is reused in Week 3 for interactive handwritten digit recognition.
 
@@ -299,7 +309,7 @@ The saved MNIST model is reused in Week 3 for interactive handwritten digit reco
 
 ## 📅 13. Week 3 – Handwritten Digit Recognition Web Application
 
-Week 3 focuses on transforming the trained machine learning model into a practical and interactive web application using Gradio.
+Week 3 focused on transforming the trained machine learning model into a practical and interactive web application using Gradio.
 
 The application allows users to draw handwritten digits directly on a digital canvas or upload an existing handwritten digit image.
 
@@ -318,10 +328,11 @@ The input image is processed into the format expected by the trained SVC model, 
 - Missing model file handling.
 - Reusable pretrained machine learning model.
 - Real-world handwriting performance evaluation.
+- Iterative preprocessing optimization.
 
 ## 🏗️ 14. Application Architecture
 
-The application consists of five major components:
+The application consists of five major components.
 
 | Component | Responsibility |
 |---|---|
@@ -382,13 +393,15 @@ Therefore, input images must be transformed into a consistent format before bein
 9. Normalize pixel intensities between 0 and 1.
 10. Flatten the image into 784 numerical features.
 
-## 🔬 16. Advanced Image Preprocessing
+The initial preprocessing configuration achieved 70% accuracy during real-world handwritten digit testing.
 
-Initial real-world testing revealed that directly resizing an entire drawing canvas can negatively affect prediction accuracy.
+## 🔬 16. Advanced Image Preprocessing and Optimization
 
-The advanced preprocessing approach is designed to make real-world handwritten digits more similar to the original MNIST training images.
+Initial real-world testing revealed a considerable difference between MNIST test accuracy and real-world handwritten digit recognition accuracy.
 
-### Advanced Preprocessing Techniques
+Multiple preprocessing techniques were explored to make user-generated handwritten digits more similar to the original MNIST training images.
+
+### Preprocessing Techniques Explored
 
 **Contrast Enhancement**
 
@@ -416,32 +429,38 @@ Places the resized digit inside a 28 × 28 black canvas.
 
 **Centre-of-Mass Alignment**
 
-Uses SciPy to calculate the weighted centre of the digit and shift it towards the centre of the image.
+Uses the weighted centre of the digit to align it towards the centre of the image.
 
 **Normalization and Flattening**
 
 Converts pixel intensities to the range of 0–1 and transforms the image into a numerical array of shape (1, 784).
 
-### Advanced Preprocessing Workflow
+### Experimental Preprocessing Workflow
 
 ```mermaid
 flowchart TD
     A[Original Image] --> B[Grayscale Conversion]
     B --> C[Background Detection]
     C --> D[Colour Inversion if Required]
-    D --> E[Contrast Enhancement]
-    E --> F[Noise Removal]
-    F --> G[Bounding Box Detection]
-    G --> H[Crop Digit]
-    H --> I[Resize with Aspect Ratio]
-    I --> J[28 x 28 Canvas]
-    J --> K[Centre of Mass Alignment]
-    K --> L[Pixel Normalization]
-    L --> M[Flatten to 784 Features]
-    M --> N[Model Prediction]
+    D --> E[Bounding Box Detection]
+    E --> F[Crop Digit]
+    F --> G[Resize with Aspect Ratio]
+    G --> H[28 x 28 Canvas]
+    H --> I[Digit Centering]
+    I --> J[Pixel Normalization]
+    J --> K[Flatten to 784 Features]
+    K --> L[Model Prediction]
 ```
 
-These techniques are intended to reduce the difference between real-world handwritten inputs and the MNIST training dataset. Their effectiveness is evaluated through comparative testing.
+### Iterative Optimization
+
+The first advanced preprocessing experiment reduced real-world accuracy from 70% to 45%.
+
+This demonstrated that applying additional image transformations does not necessarily improve classification performance.
+
+Following further preprocessing optimization and experimentation, the final configuration achieved **85% real-world accuracy**.
+
+The optimization focused on improving the input representation rather than retraining the original SVC model.
 
 ## 🎨 17. Gradio Web Interface
 
@@ -457,7 +476,7 @@ The application processes the drawing and generates the top three predicted digi
 
 Users can upload an existing image containing a handwritten digit.
 
-The uploaded image is validated and processed using the same preprocessing pipeline before prediction.
+The uploaded image is validated and processed using the preprocessing pipeline before prediction.
 
 ### Prediction Probabilities
 
@@ -499,13 +518,11 @@ The application includes error-handling mechanisms to improve reliability and pr
 | Missing Model File | Display a model unavailable message |
 | Unexpected Prediction Error | Display a friendly error message |
 
-Python exception-handling mechanisms are used to manage unexpected errors.
+Python exception-handling mechanisms are used to manage unexpected errors and improve the overall user experience.
 
 ## 📊 19. Real-World Accuracy Evaluation
 
-The application was initially evaluated using 20 manually drawn handwritten digits.
-
-Each digit from 0 to 9 was drawn twice to provide a balanced evaluation across all ten digit classes.
+The handwritten digit recognition application was evaluated using 20 manually drawn handwritten digits to assess its performance on real-world user-generated inputs.
 
 ### Initial Real-World Testing Results
 
@@ -514,9 +531,9 @@ Each digit from 0 to 9 was drawn twice to provide a balanced evaluation across a
 | Total Handwritten Samples | 20 |
 | Correct Predictions | 14 |
 | Incorrect Predictions | 6 |
-| Real-World Accuracy | **70.00%** |
+| Real-World Accuracy | 70.00% |
 
-### Digit-Wise Performance
+### Initial Digit-Wise Performance
 
 | Actual Digit | Attempt 1 | Attempt 2 | Correct Predictions |
 |---:|---:|---:|---:|
@@ -527,22 +544,33 @@ Each digit from 0 to 9 was drawn twice to provide a balanced evaluation across a
 | 4 | 4 | 4 | 2/2 |
 | 5 | 5 | 5 | 2/2 |
 | 6 | 6 | 6 | 2/2 |
-| 7 | 7 | 3 | 1/2 |
-| 8 | 8 | 8 | 2/2 |
-| 9 | 3 | 8 | 0/2 |
+| 7 | 3 | 3 | 0/2 |
+| 8 | 4 | 9 | 0/2 |
+| 9 | 3 | 3 | 0/2 |
 
-### Observations
+### Initial Observations
 
 - Digits 0 through 6 were correctly classified in both attempts.
 - Digits 7, 8 and 9 were incorrectly classified in both attempts.
 - Variations in handwriting, digit positioning, stroke thickness and image proportions may contribute to incorrect predictions.
 - Real-world accuracy was lower than MNIST test accuracy, potentially due to differences between training data and user-generated images.
-- The small sample size limits the conclusions that can be drawn about general model performance.
 
-### Accuracy Calculation
+### Final Real-World Testing Results
+
+Following further image preprocessing optimization, the application was evaluated again.
+
+| Evaluation Metric | Initial Preprocessing | Optimized Preprocessing |
+|---|---:|---:|
+| Total Samples | 20 | 20 |
+| Correct Predictions | 14 | 17 |
+| Incorrect Predictions | 6 | 3 |
+| Real-World Accuracy | 70.00% | **85.00%** |
+| Error Rate | 30.00% | 15.00% |
+
+### Final Accuracy Calculation
 
 ```python
-correct_predictions = 14
+correct_predictions = 17
 total_predictions = 20
 
 accuracy = (
@@ -555,44 +583,102 @@ print(f"Real-World Accuracy: {accuracy:.2f}%")
 Output:
 
 ```text
-Real-World Accuracy: 70.00%
+Real-World Accuracy: 85.00%
 ```
+
+### Final Observations
+
+- The optimized preprocessing configuration correctly classified 17 out of 20 handwritten digits.
+- Observed real-world recognition accuracy increased from 70% to 85%.
+- The number of incorrect predictions decreased from 6 to 3.
+- The observed classification error rate decreased by 50% relative to the initial evaluation.
+- The improvement was achieved without retraining the original SVC model.
+- Further evaluation on a larger collection of handwritten images is required to establish generalization performance.
 
 ## 📈 20. Preprocessing Optimization and Performance Comparison
 
-Advanced image preprocessing is being evaluated to improve recognition performance without immediately retraining the SVC model.
+Multiple image preprocessing configurations were evaluated to improve real-world handwritten digit recognition accuracy.
+
+### Experimental Results
+
+| Experiment | Correct Predictions | Incorrect Predictions | Accuracy |
+|---|---:|---:|---:|
+| Initial Preprocessing | 14/20 | 6 | 70.00% |
+| First Advanced Preprocessing Experiment | 9/20 | 11 | 45.00% |
+| Final Optimized Preprocessing | 17/20 | 3 | **85.00%** |
+
+### Performance Visualization
+
+```mermaid
+xychart-beta
+    title "Real-World Preprocessing Accuracy Comparison"
+    x-axis ["Initial", "First Advanced", "Optimized"]
+    y-axis "Accuracy (%)" 0 --> 100
+    bar [70, 45, 85]
+```
+
+### Overall Model Performance
 
 | Evaluation | Accuracy |
 |---|---:|
 | Scikit-learn Digits Test Accuracy | 98.61% |
 | MNIST Test Accuracy | 96.35% |
 | Initial Real-World Accuracy | 70.00% |
-| Real-World Accuracy After Advanced Preprocessing | 85.00% |
+| First Advanced Preprocessing Accuracy | 45.00% |
+| Final Real-World Accuracy | **85.00%** |
 
-### Optimization Strategy
+### Performance Improvements
 
-- Improve image contrast.
-- Remove unnecessary background pixels.
-- Crop handwritten digits.
-- Preserve digit proportions during resizing.
-- Apply MNIST-style image padding.
-- Align digits using centre-of-mass calculations.
-- Compare performance before and after preprocessing.
-- Evaluate performance on additional unseen handwritten samples.
+| Improvement Metric | Result |
+|---|---:|
+| Absolute Accuracy Improvement | +15 percentage points |
+| Relative Accuracy Improvement | 21.43% |
+| Relative Reduction in Misclassifications | 50.00% |
+| Additional Correct Predictions | 3 |
+| Improvement Over First Advanced Experiment | +40 percentage points |
 
-For a fair comparison, the same handwritten images should be evaluated before and after applying advanced preprocessing.
+### Experimental Analysis
+
+The initial preprocessing configuration achieved 70% real-world recognition accuracy.
+
+The first advanced preprocessing experiment reduced accuracy to 45%, suggesting that additional image transformations do not necessarily improve classification performance.
+
+Possible reasons include changes in stroke thickness, pixel intensity distribution, digit proportions and the removal of useful visual information.
+
+Following further preprocessing optimization, the application achieved 85% real-world accuracy, correctly classifying 17 out of 20 handwritten digits.
+
+### Key Learnings
+
+- More complex preprocessing does not always produce better results.
+- Excessive image transformations may negatively affect important visual features.
+- Preprocessing techniques should be evaluated experimentally.
+- Improving input data representation can improve recognition performance without modifying the underlying machine learning model.
+- Unsuccessful experiments provide useful information for further optimization.
+- Real-world testing is essential for understanding practical model performance.
+
+### Evaluation Limitations
+
+Each real-world evaluation contained only 20 handwritten samples.
+
+Differences in handwriting between test runs may influence the observed accuracy. A larger fixed test dataset should be used for a more controlled comparison of preprocessing configurations.
+
+### Conclusion
+
+The final optimized preprocessing configuration achieved the highest observed real-world accuracy of 85%, representing an improvement of 15 percentage points over the initial configuration.
+
+This experiment demonstrates the importance of iterative testing, error analysis and data-centric optimization in machine learning application development.
+
+---
 
 ## 📷 21. Project Visualizations and Application Demo
 
-The project includes the following visualizations:
-
-### Week 1
+### Week 1 Visualizations
 
 - Sample handwritten digit images.
 - KNN accuracy comparison.
 - Actual versus predicted digit classifications.
 
-### Week 2
+### Week 2 Visualizations
 
 - Four-model cross-validation comparison.
 - Confusion matrix.
@@ -601,16 +687,16 @@ The project includes the following visualizations:
 - MNIST sample images.
 - MNIST prediction gallery.
 
-### Week 3
+### Week 3 Visualizations
 
 - Original versus preprocessed handwritten images.
 - Gradio drawing interface.
 - Image upload interface.
 - Top-3 prediction results.
 - Real-world accuracy evaluation.
-- Advanced preprocessing comparison.
+- Preprocessing accuracy comparison.
 
-Application screenshots and demonstration videos can be added to the repository to showcase the working recognition system.
+The application interface and prediction results demonstrate how the trained machine learning model can be integrated into an interactive system for practical handwritten digit recognition.
 
 ---
 
@@ -642,10 +728,10 @@ cd Week1-Handwritten-Digit-Classification
 python -m venv venv
 ```
 
-Activate the environment on Windows:
+Activate the environment on Windows PowerShell:
 
-```bash
-venv\Scripts\activate
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
 For Linux or macOS:
@@ -678,6 +764,8 @@ An internet connection is required when downloading MNIST for the first time.
 
 ### Step 6: Launch the Gradio Application
 
+Ensure that `digit_model.joblib` is available in the same directory as `app.py`.
+
 ```bash
 python app.py
 ```
@@ -700,7 +788,7 @@ http://127.0.0.1:7860
 
 ## 📦 23. Project Dependencies
 
-The project requires the following Python libraries:
+The project uses the following Python libraries:
 
 ```text
 numpy
@@ -717,6 +805,8 @@ scipy
 Dependencies are managed through the `requirements.txt` file.
 
 For reliable model loading, the installed Scikit-learn version should match the version used to train and serialize the original model.
+
+SciPy is used for experimental advanced image alignment and may not be required by every preprocessing configuration.
 
 ## 📁 24. Project Structure
 
@@ -746,9 +836,11 @@ Week1-Handwritten-Digit-Classification/
 | requirements.txt | Required Python dependencies |
 | README.md | Complete project documentation |
 
+---
+
 ## 🎓 25. Learning Outcomes
 
-Through this project, I gained practical experience in:
+Through this project, I gained practical experience in the following areas.
 
 ### Machine Learning
 
@@ -761,6 +853,7 @@ Through this project, I gained practical experience in:
 - Confusion matrix interpretation.
 - Model error analysis.
 - Model selection and evaluation.
+- Model serialization and reusability.
 
 ### Image Processing
 
@@ -772,7 +865,8 @@ Through this project, I gained practical experience in:
 - Contrast enhancement.
 - Bounding box detection.
 - Image cropping and centering.
-- Centre-of-mass alignment.
+- Aspect ratio preservation.
+- Experimental centre-of-mass alignment.
 
 ### Application Development
 
@@ -781,10 +875,27 @@ Through this project, I gained practical experience in:
 - Image upload and drawing interfaces.
 - Prediction probability estimation.
 - Input validation and exception handling.
-- Model serialization and reusability.
-- Real-world model performance evaluation.
 - Dependency management.
-- Version control and project documentation.
+- Local application execution.
+
+### Experimental Analysis
+
+- Real-world model performance evaluation.
+- Preprocessing configuration comparison.
+- Identifying unsuccessful optimization techniques.
+- Iterative performance improvement.
+- Understanding differences between benchmark and real-world data.
+- Data-centric machine learning optimization.
+- Measuring accuracy improvement and error reduction.
+
+### Professional Development
+
+- Version control using GitHub.
+- Technical documentation.
+- Machine learning project organization.
+- Experimental result interpretation.
+- Problem-solving and debugging.
+- End-to-end machine learning application development.
 
 ## ⚠️ 26. Current Limitations
 
@@ -792,7 +903,9 @@ Through this project, I gained practical experience in:
 - The application is designed to recognize a single digit at a time.
 - Unusual handwriting styles may reduce prediction accuracy.
 - Complex backgrounds and poor lighting may affect uploaded image predictions.
-- The initial real-world evaluation contains only 20 samples.
+- The final observed real-world accuracy is 85%, leaving opportunities for further improvement.
+- Real-world evaluation was conducted using a limited sample of 20 handwritten digits per experiment.
+- Differences between handwritten test samples may influence preprocessing comparisons.
 - Prediction probabilities do not guarantee correct classifications.
 - The application currently runs locally unless hosted on an external platform.
 
@@ -804,12 +917,14 @@ Through this project, I gained practical experience in:
 - Implementing deep learning using Convolutional Neural Networks.
 - Improving recognition of difficult handwritten digits.
 - Evaluating the application on a larger real-world dataset.
+- Creating a fixed benchmark dataset for preprocessing experiments.
 - Improving image noise removal and preprocessing.
 - Adding multiple-digit recognition.
 - Adding prediction history and analytics.
 - Deploying the application publicly using Hugging Face Spaces.
 - Improving the web application interface and user experience.
 - Supporting real-time handwritten digit predictions.
+- Comparing traditional machine learning models with deep learning models.
 
 ## 📍 28. Internship Progress
 
@@ -817,25 +932,42 @@ Through this project, I gained practical experience in:
 |---|---|---|
 | Week 1 | Handwritten Digit Classification using KNN | Completed |
 | Week 2 | Model Comparison and MNIST Classification | Completed |
-| Week 3 | Gradio Web Application Development | Testing and Optimization |
+| Week 3 | Gradio Web Application Development | Developed and Evaluated |
+| Week 3 Stretch Goal | Image Preprocessing and Accuracy Optimization | Evaluated |
+
+### Major Achievements
+
+- Achieved 98.61% accuracy on the Scikit-learn Digits dataset.
+- Achieved 96.35% accuracy on the MNIST dataset.
+- Exceeded the MNIST accuracy requirement by 3.35 percentage points.
+- Developed an interactive handwritten digit recognition application.
+- Integrated a pretrained SVC model with Gradio.
+- Improved observed real-world accuracy from 70% to 85%.
+- Reduced observed real-world classification errors by 50%.
+- Optimized image preprocessing without retraining the SVC model.
+- Documented both successful and unsuccessful machine learning experiments.
 
 ## 🏁 29. Conclusion
 
-This project demonstrates the development of an end-to-end handwritten digit recognition system using traditional machine learning algorithms and interactive web application technologies.
+This project successfully demonstrates the development of an end-to-end handwritten digit recognition system using machine learning and interactive web application technologies.
 
-During Week 1, the project established the fundamentals of handwritten digit classification using KNN.
+During Week 1, the project established the fundamentals of handwritten digit classification using K-Nearest Neighbours.
 
 During Week 2, multiple classification algorithms were compared, and the Support Vector Classifier achieved the highest cross-validation accuracy of 98.61%.
 
-The selected model achieved 98.61% accuracy on the Scikit-learn Digits dataset and 96.35% accuracy on the MNIST dataset, exceeding the internship's required performance target.
+The selected classifier achieved 98.61% accuracy on the Scikit-learn Digits dataset and 96.35% accuracy on the MNIST dataset, exceeding the internship's required performance target.
 
-During Week 3, the trained MNIST model was integrated into an interactive Gradio application supporting handwritten digit drawing, image uploading, prediction probabilities and error handling.
+During Week 3, the trained MNIST model was integrated into an interactive Gradio web application supporting handwritten digit drawing, image uploading, prediction probabilities and error handling.
 
-Initial real-world testing achieved 70% accuracy on 20 manually drawn digits, highlighting the importance of image preprocessing and the challenges of applying machine learning models to real-world inputs.
+Initial real-world testing achieved 70% accuracy. The first advanced preprocessing experiment reduced accuracy to 45%, demonstrating that more complex preprocessing does not necessarily improve model performance.
 
-Advanced image preprocessing techniques are being evaluated to improve recognition performance and reduce the difference between real-world inputs and the original training dataset.
+Through further experimentation and preprocessing optimization, the final application achieved **85% real-world accuracy**, representing an observed improvement of 15 percentage points and a 50% reduction in classification errors.
 
-This project has strengthened my understanding of the complete machine learning lifecycle, including data exploration, model development, model evaluation, image preprocessing, application development and performance optimization.
+The improvement was achieved without retraining the underlying SVC model, demonstrating the potential of data-centric machine learning and effective image preprocessing.
+
+This project strengthened my practical understanding of the complete machine learning lifecycle, including data exploration, model training, model evaluation, image preprocessing, application development, experimental analysis and performance optimization.
+
+---
 
 ## 👨‍💻 Author
 
