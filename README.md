@@ -1086,19 +1086,12 @@ Week1-Handwritten-Digit-Classification/
 ├── requirements.txt
 │
 ├── screenshots/
-│   ├── drawing_interface.png
-│   ├── prediction_result.png
-│   ├── upload_interface.png
-│   ├── preprocessing_comparison.png
-│   ├── preprocessing_accuracy_comparison.png
 │   ├── cnn_training_accuracy.png
 │   ├── cnn_training_loss.png
 │   ├── cnn_confusion_matrix.png
 │   ├── cnn_misclassified_digits.png
 │   ├── svc_vs_cnn_accuracy.png
 │   ├── final_model_comparison.png
-│   ├── svc_application.png
-│   └── cnn_application.png
 │
 └── README.md
 ```
