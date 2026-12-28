@@ -1,25 +1,30 @@
-# 🔢 Handwritten Digit Recognition using Machine Learning
+# 🔢 Handwritten Digit Recognition using Machine Learning & Deep Learning
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![Keras](https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white)
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![Gradio](https://img.shields.io/badge/Gradio-FF7C00?style=for-the-badge&logo=gradio&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+
+![CNN Accuracy](https://img.shields.io/badge/CNN%20Test%20Accuracy-98.87%25-brightgreen)
+![Real World Accuracy](https://img.shields.io/badge/CNN%20Real--World%20Accuracy-90%25-brightgreen)
+![Models](https://img.shields.io/badge/Models-SVC%20%7C%20CNN-blue)
 
 ## 📌 1. Project Overview
 
-This project focuses on developing an end-to-end Handwritten Digit Recognition System using Machine Learning to recognize handwritten digits from 0 to 9.
+An end-to-end handwritten digit recognition system developed using traditional Machine Learning and Deep Learning techniques, capable of recognizing handwritten digits from 0 to 9 through an interactive Gradio web application.
 
-The project was developed as part of my **Machine Learning Engineering Internship at SkillMe**.
+This project was developed over four weeks as part of my **Machine Learning Engineering Internship at SkillMe**.
 
-The project demonstrates the complete machine learning workflow, from data exploration and model training to model evaluation, image preprocessing, interactive web application development and performance optimization.
+The project started with basic K-Nearest Neighbours classification, progressed through machine learning model comparison and image preprocessing optimization, and concluded with the development of a Convolutional Neural Network and a dual-model interactive application.
 
-- **Week 1:** Handwritten digit classification using K-Nearest Neighbours.
-- **Week 2:** Machine learning model comparison, cross-validation, feature scaling and MNIST classification.
-- **Week 3:** Interactive Gradio web application development, real-world handwritten digit recognition and image preprocessing optimization.
+Users can draw handwritten digits or upload images and choose between two trained classification models:
 
-The selected Support Vector Classifier achieved **98.61% accuracy on the Scikit-learn Digits dataset, 96.35% accuracy on the MNIST dataset and 85% accuracy in the final real-world handwriting evaluation.**
+- Support Vector Classifier (SVC)
+- Convolutional Neural Network (CNN)
+
+The final CNN achieved **98.87% MNIST test accuracy and 90% real-world handwritten digit recognition accuracy.**
 
 ---
 
@@ -27,39 +32,41 @@ The selected Support Vector Classifier achieved **98.61% accuracy on the Scikit-
 
 | Metric | Result |
 |---|---|
-| Best Performing Model | Support Vector Classifier |
-| Five-Fold Cross-Validation Accuracy | 98.61% |
-| Digits Test Accuracy | 98.61% |
-| MNIST Test Accuracy | 96.35% |
-| MNIST Training Samples | 10,000 |
-| Initial Real-World Accuracy | 70.00% |
-| Final Real-World Accuracy | **85.00%** |
-| Accuracy Improvement | +15 percentage points |
-| Relative Error Reduction | 50.00% |
-| Web Application Framework | Gradio |
-| Prediction Output | Top-3 Digits with Probabilities |
-| Model Serialization | Joblib |
+| Best Traditional ML Model | Support Vector Classifier |
+| Best Overall Model | Convolutional Neural Network |
+| SVC Cross-Validation Accuracy | 98.61% |
+| Scikit-learn Digits Test Accuracy | 98.61% |
+| SVC MNIST Test Accuracy | 96.35% |
+| CNN MNIST Test Accuracy | **98.87%** |
+| CNN Required Accuracy | 97.00% |
+| CNN Accuracy Above Target | 1.87 percentage points |
+| Week 3 Optimized Real-World Accuracy | 85.00% |
+| Week 4 SVC Real-World Accuracy | 55.00% |
+| Week 4 CNN Real-World Accuracy | **90.00%** |
+| CNN Real-World Accuracy Advantage | 35 percentage points |
+| Relative Real-World Error Reduction | 77.78% |
+| Application Framework | Gradio |
+| Prediction Output | Top-3 Class Probabilities |
+| Model Selection | SVC and CNN |
 
 ---
 
 ## 🎯 3. Project Objectives
 
-- Understand digital image representation using pixel values.
-- Explore and visualize handwritten digit datasets.
-- Implement supervised machine learning classification algorithms.
-- Compare different K values in KNN.
-- Perform fair model comparison using 5-fold cross-validation.
-- Analyze the impact of feature scaling.
-- Evaluate classification performance using confusion matrices.
-- Identify and analyze misclassified digits.
-- Train a classification model on the MNIST dataset.
-- Save and reload trained models using Joblib.
-- Develop an interactive machine learning web application.
-- Process real-world handwritten digit images.
-- Display prediction probabilities.
-- Implement input validation and error handling.
-- Evaluate real-world model performance.
-- Improve recognition accuracy through iterative image preprocessing experiments.
+- Understand digital image representation and pixel-based classification.
+- Implement supervised machine learning algorithms.
+- Compare classification models using cross-validation.
+- Analyze feature scaling and classification errors.
+- Train machine learning models on the MNIST dataset.
+- Develop a Convolutional Neural Network using TensorFlow and Keras.
+- Understand convolution, pooling, activation functions and neural network training.
+- Analyze training and validation performance.
+- Detect potential overfitting using learning curves.
+- Develop an interactive handwritten digit recognition application.
+- Integrate traditional machine learning and deep learning models into one interface.
+- Optimize image preprocessing for real-world handwritten inputs.
+- Compare both models using benchmark and real-world evaluation.
+- Document an end-to-end machine learning project.
 
 ## 🛠️ 4. Technologies Used
 
@@ -67,19 +74,21 @@ The selected Support Vector Classifier achieved **98.61% accuracy on the Scikit-
 |---|---|
 | Python | Programming language |
 | NumPy | Numerical operations |
-| Pandas | Data manipulation and analysis |
+| Pandas | Data analysis and result comparison |
 | Matplotlib | Data visualization |
-| Scikit-learn | Machine learning and evaluation |
-| Joblib | Model serialization |
-| Gradio | Interactive web application development |
-| Pillow (PIL) | Image processing and transformation |
-| SciPy | Experimental image alignment and preprocessing |
+| Scikit-learn | Traditional machine learning |
+| TensorFlow | Deep learning framework |
+| Keras | CNN architecture and training |
+| Pillow | Image preprocessing |
+| SciPy | Experimental image alignment |
+| Joblib | SVC model serialization |
+| Gradio | Interactive web application |
 | Jupyter Notebook | Model development and experimentation |
-| GitHub | Version control and project hosting |
+| GitHub | Version control and documentation |
 
 ## 📊 5. Dataset Information
 
-Two handwritten digit datasets were used during this project.
+Two handwritten digit datasets were used during the project.
 
 | Attribute | Scikit-learn Digits | MNIST |
 |---|---:|---:|
@@ -90,13 +99,15 @@ Two handwritten digit datasets were used during this project.
 | Original Pixel Range | 0–16 | 0–255 |
 | Target Classes | 0–9 | 0–9 |
 
-The Scikit-learn Digits dataset was used for initial model development and comparison, while MNIST was used to evaluate classification performance on higher-resolution images and develop the final recognition application.
+The Scikit-learn Digits dataset was used for initial machine learning experimentation, while MNIST was used for higher-resolution image classification, CNN development and application integration.
 
 ---
 
-## 📅 6. Week 1 – Handwritten Digit Classification using KNN
+# 📅 WEEK 1 — Machine Learning Fundamentals
 
-Week 1 focused on understanding the fundamentals of machine learning and implementing a handwritten digit classification system using the K-Nearest Neighbours algorithm.
+## 6. Handwritten Digit Classification using KNN
+
+Week 1 focused on understanding the fundamentals of supervised machine learning and handwritten digit classification using the K-Nearest Neighbours algorithm.
 
 ### Project Workflow
 
@@ -106,14 +117,12 @@ Week 1 focused on understanding the fundamentals of machine learning and impleme
 4. Visualize handwritten digit images.
 5. Separate input features and target labels.
 6. Perform an 80:20 train-test split.
-7. Train a K-Nearest Neighbours classifier.
-8. Evaluate classification accuracy.
-9. Compare different K values.
+7. Train a KNN classifier.
+8. Compare different K values.
+9. Evaluate classification accuracy.
 10. Visualize actual and predicted classifications.
 
-### K-Nearest Neighbours (KNN)
-
-KNN is a supervised machine learning algorithm that classifies new observations based on the majority class of their nearest neighbours.
+### KNN Hyperparameter Comparison
 
 The following K values were evaluated:
 
@@ -126,50 +135,37 @@ The following K values were evaluated:
 
 | Parameter | Value |
 |---|---:|
-| Training Data | 80% |
-| Testing Data | 20% |
 | Training Samples | 1,437 |
 | Testing Samples | 360 |
+| Training Percentage | 80% |
+| Testing Percentage | 20% |
 | Random State | 42 |
 
-### Week 1 Learning Outcomes
+### Learning Outcomes
 
-- Understanding supervised machine learning.
-- Understanding image pixel representation.
-- Implementing KNN classification.
-- Comparing different hyperparameter values.
-- Evaluating classification accuracy.
-- Visualizing model predictions.
+- Supervised machine learning fundamentals.
+- Image pixel representation.
+- KNN classification.
+- Hyperparameter comparison.
+- Classification accuracy evaluation.
+- Prediction visualization.
 
 ---
 
-## 📅 7. Week 2 – Model Comparison and MNIST Classification
+# 📅 WEEK 2 — Model Comparison and MNIST Classification
 
-Week 2 focused on improving the model evaluation process, comparing multiple classification algorithms and extending the project to the MNIST dataset.
+## 7. Machine Learning Model Comparison
 
-### Machine Learning Algorithms
+Four traditional machine learning algorithms were implemented and evaluated using five-fold cross-validation.
 
-Four classification algorithms were implemented and compared.
+### Models Evaluated
 
-**Logistic Regression**
+- Logistic Regression
+- K-Nearest Neighbours
+- Support Vector Classifier
+- Random Forest
 
-A classification algorithm that estimates class probabilities and learns decision boundaries between different classes.
-
-**K-Nearest Neighbours**
-
-A distance-based algorithm that classifies observations using their nearest neighbours.
-
-**Support Vector Classifier (SVC)**
-
-A classification algorithm that identifies optimal decision boundaries. The RBF kernel allows it to capture nonlinear relationships in image data.
-
-**Random Forest**
-
-An ensemble learning algorithm that combines multiple decision trees to improve classification performance.
-
-## 📈 8. Five-Fold Cross-Validation Results
-
-All four classification models were evaluated using 5-fold cross-validation on the training dataset.
+### Cross-Validation Results
 
 | Rank | Model | Mean CV Accuracy |
 |---:|---|---:|
@@ -178,78 +174,59 @@ All four classification models were evaluated using 5-fold cross-validation on t
 | 3 | Random Forest | 97.36% |
 | 4 | Logistic Regression | 95.34% |
 
-### Best Performing Model
+Support Vector Classifier achieved the highest mean cross-validation accuracy and was selected for further evaluation.
 
-**Support Vector Classifier (SVC)**
+## 8. Feature Scaling Analysis
 
-SVC achieved the highest mean cross-validation accuracy of 98.61% and was selected for further evaluation.
-
-Cross-validation was used to select the final model without using the Week 2 test results for model selection.
-
-## ⚖️ 9. Feature Scaling Analysis
-
-The selected SVC model was evaluated before and after applying StandardScaler through a Scikit-learn Pipeline.
+The selected SVC model was evaluated before and after applying StandardScaler using a Scikit-learn Pipeline.
 
 | Configuration | Mean CV Accuracy |
 |---|---:|
 | SVC Without Scaling | 98.60% |
 | SVC With StandardScaler | 97.77% |
-| Difference | -0.83 percentage points |
+| Accuracy Difference | -0.83 percentage points |
 
 ### Observation
 
-Applying StandardScaler decreased cross-validation accuracy by 0.83 percentage points.
+StandardScaler did not improve performance for this particular dataset and model configuration.
 
-Although feature scaling is generally beneficial for distance-based and margin-based algorithms, it did not improve performance for this particular dataset and model configuration.
+Therefore, the SVC configuration without StandardScaler was selected for further classification tasks.
 
-Therefore, the SVC model without StandardScaler was selected as the final classifier.
-
-## 📉 10. Final Model Evaluation
-
-The selected SVC model was trained on the complete Digits training dataset and evaluated on the test dataset.
+## 9. Final Digits Model Evaluation
 
 | Evaluation Metric | Result |
-|---|---:|
+|---|---|
 | Final Model | SVC |
-| Digits Test Accuracy | **98.61%** |
-| StandardScaler Applied | No |
+| Test Accuracy | **98.61%** |
 | Test Samples | 360 |
 | Correct Predictions | 355 |
 | Incorrect Predictions | 5 |
 | Most Common Misclassification | Actual 5 → Predicted 6 |
 
-### Confusion Matrix Analysis
+Confusion matrix analysis was performed to identify classification errors.
 
-A confusion matrix was generated to identify correct and incorrect classifications across all ten digit classes.
+Similar curved strokes and the low resolution of 8 × 8 images may contribute to confusion between certain handwritten digits.
 
-The most common misclassification identified was the handwritten digit 5 being incorrectly predicted as 6.
-
-### Misclassification Analysis
-
-Similar curved strokes and variations in handwriting may make certain representations of digits 5 and 6 difficult to distinguish.
-
-The low resolution of the original 8 × 8 images may also contribute to the loss of distinguishing visual features.
-
-## 🧠 11. MNIST Classification
+## 10. MNIST Classification using SVC
 
 The project was extended to the MNIST dataset containing 70,000 handwritten digit images.
 
 ### Data Preprocessing
 
-- Converted pixel values into numerical arrays.
-- Normalized pixel intensities by dividing them by 255.
-- Converted the pixel range from 0–255 to 0–1.
-- Selected a stratified training subset of 10,000 images.
-- Preserved the original MNIST test dataset for evaluation.
+- Converted image pixels into numerical arrays.
+- Normalized pixel intensities from 0–255 to 0–1.
+- Selected a training subset of 10,000 images.
+- Used flattened 784-dimensional feature vectors.
+- Evaluated the model on the MNIST test dataset.
 
-### MNIST Model Configuration
+### Model Configuration
 
 | Parameter | Value |
 |---|---|
-| Classification Algorithm | SVC |
+| Model | Support Vector Classifier |
 | Kernel | RBF |
-| Training Images | 10,000 |
-| Testing Images | 10,000 |
+| Training Samples | 10,000 |
+| Testing Samples | 10,000 |
 | Image Resolution | 28 × 28 |
 | Input Features | 784 |
 | Probability Estimation | Enabled |
@@ -261,13 +238,8 @@ The project was extended to the MNIST dataset containing 70,000 handwritten digi
 | Required Accuracy | 93.00% |
 | Achieved Accuracy | **96.35%** |
 | Accuracy Above Target | 3.35 percentage points |
-| Target Status | Achieved |
 
-The SVC model successfully exceeded the minimum accuracy requirement while using only 10,000 MNIST training images.
-
-## 💾 12. Model Saving and Reusability
-
-The trained MNIST classification model was saved using Joblib.
+The trained model was serialized using Joblib.
 
 ```python
 import joblib
@@ -275,226 +247,472 @@ import joblib
 joblib.dump(mnist_model, "digit_model.joblib")
 ```
 
-The saved model can be loaded without retraining:
-
-```python
-import joblib
-
-model = joblib.load("digit_model.joblib")
-```
-
-To make predictions on a new 28 × 28 grayscale image containing pixel values between 0 and 255:
-
-```python
-image = image.reshape(1, 784).astype("float32") / 255.0
-
-prediction = model.predict(image)
-
-print("Predicted Digit:", prediction[0])
-```
-
-Prediction probabilities can also be obtained using:
-
-```python
-probabilities = model.predict_proba(image)
-
-print("Highest Class Probability:", probabilities.max() * 100)
-```
-
-The input image should have the same pixel representation and normalization as the training dataset.
-
-The saved MNIST model is reused in Week 3 for interactive handwritten digit recognition.
+The saved model was reused during application development without requiring retraining.
 
 ---
 
-## 📅 13. Week 3 – Handwritten Digit Recognition Web Application
+# 📅 WEEK 3 — Interactive Application Development
 
-Week 3 focused on transforming the trained machine learning model into a practical and interactive web application using Gradio.
+## 11. Gradio Web Application
 
-The application allows users to draw handwritten digits directly on a digital canvas or upload an existing handwritten digit image.
-
-The input image is processed into the format expected by the trained SVC model, and the application displays the three most probable digit classifications.
+Week 3 focused on converting the trained machine learning model into a practical handwritten digit recognition application.
 
 ### Application Features
 
 - Interactive handwritten digit drawing canvas.
-- Handwritten digit image upload functionality.
+- Image upload functionality.
 - Automatic image preprocessing.
 - Recognition of digits from 0 to 9.
 - Top-3 predictions with probability scores.
-- User-friendly prediction status messages.
-- Empty canvas detection.
-- Invalid image file detection.
+- Prediction status messages.
+- Empty input validation.
+- Invalid image handling.
 - Missing model file handling.
-- Reusable pretrained machine learning model.
-- Real-world handwriting performance evaluation.
-- Iterative preprocessing optimization.
+- Reusable pretrained SVC model.
 
-## 🏗️ 14. Application Architecture
+## 12. Image Preprocessing
 
-The application consists of five major components.
+Real-world handwritten images differ from the MNIST training dataset in terms of image dimensions, backgrounds, stroke thickness and digit positioning.
 
-| Component | Responsibility |
+Image preprocessing was implemented to transform user-generated images into a format compatible with the trained model.
+
+### Required Input Format
+
+| Property | Format |
 |---|---|
-| User Interface | Accept handwritten drawings and uploaded images |
-| Image Preprocessing | Transform images into MNIST-compatible inputs |
-| Prediction Engine | Generate predictions using the trained SVC model |
-| Probability Estimation | Calculate class probabilities |
-| Output Interface | Display predictions and status messages |
+| Image Dimensions | 28 × 28 |
+| Colour Format | Grayscale |
+| Background | Black |
+| Digit Colour | White |
+| Pixel Range | 0–1 |
+| SVC Input Shape | (1, 784) |
+| CNN Input Shape | (1, 28, 28, 1) |
 
-### Application Workflow
+### Preprocessing Techniques Explored
+
+- Grayscale conversion.
+- Background colour detection.
+- Colour inversion.
+- Image resizing.
+- Contrast enhancement.
+- Bounding box detection.
+- Noise removal.
+- Digit cropping.
+- Aspect ratio preservation.
+- Image padding.
+- Geometric centering.
+- Centre-of-mass alignment.
+- Pixel normalization.
+
+Not all experimental preprocessing techniques were necessarily retained in the final application.
+
+### General Preprocessing Workflow
+
+```mermaid
+flowchart TD
+    A[Original Image] --> B[Input Validation]
+    B --> C[Grayscale Conversion]
+    C --> D[Background Detection]
+    D --> E[Colour Inversion if Required]
+    E --> F[Digit Cropping and Resizing]
+    F --> G[Image Centering and Padding]
+    G --> H[28 x 28 Image]
+    H --> I[Pixel Normalization]
+    I --> J[Model Input]
+```
+
+## 13. Preprocessing Optimization Results
+
+Three preprocessing configurations were evaluated using real-world handwritten digit inputs.
+
+| Experiment | Correct Predictions | Incorrect Predictions | Accuracy |
+|---|---:|---:|---:|
+| Initial Preprocessing | 14/20 | 6 | 70% |
+| First Advanced Experiment | 9/20 | 11 | 45% |
+| Final Optimized Preprocessing | 17/20 | 3 | **85%** |
+
+### Performance Visualization
+
+```mermaid
+xychart-beta
+    title "Week 3 Preprocessing Accuracy"
+    x-axis ["Initial", "First Advanced", "Optimized"]
+    y-axis "Accuracy (%)" 0 --> 100
+    bar [70, 45, 85]
+```
+
+### Experimental Observations
+
+- The initial preprocessing configuration achieved 70% real-world accuracy.
+- The first advanced experiment reduced accuracy to 45%.
+- Further preprocessing optimization increased observed accuracy to 85%.
+- The final experiment achieved a 15-percentage-point improvement over the initial evaluation.
+- The observed number of classification errors decreased from six to three.
+- More complex preprocessing does not necessarily guarantee better recognition performance.
+
+### Key Learning
+
+Effective machine learning performance depends not only on the classification algorithm but also on the quality and representation of the input data.
+
+Unsuccessful experiments provide valuable information for improving subsequent implementations.
+
+The Week 3 evaluations used small handwriting samples, so the observed improvement should not be interpreted as a statistically established improvement across all handwriting styles.
+
+---
+
+# 📅 WEEK 4 — Deep Learning and CNN Integration
+
+## 14. Convolutional Neural Network Development
+
+Week 4 focused on developing a Convolutional Neural Network using TensorFlow and Keras and comparing its performance with the existing Support Vector Classifier.
+
+Unlike traditional machine learning models that receive flattened image features, CNNs process spatial image representations and automatically learn visual features such as edges, curves, strokes and shapes.
+
+### CNN Dataset Preparation
+
+MNIST was loaded using the Keras dataset API.
+
+```python
+from tensorflow import keras
+
+(X_train, y_train), (X_test, y_test) = (
+    keras.datasets.mnist.load_data()
+)
+```
+
+Pixel values were normalized between 0 and 1.
+
+```python
+X_train = X_train.astype("float32") / 255.0
+X_test = X_test.astype("float32") / 255.0
+```
+
+Images were reshaped into the format required by convolutional layers.
+
+```python
+X_train = X_train.reshape(-1, 28, 28, 1)
+X_test = X_test.reshape(-1, 28, 28, 1)
+```
+
+## 15. CNN Architecture
+
+The CNN consists of two convolution and max-pooling blocks, followed by a fully connected classification network.
+
+| Layer | Configuration | Output Shape |
+|---|---|---|
+| Input | Grayscale Image | 28 × 28 × 1 |
+| Conv2D | 32 Filters, 3 × 3, ReLU | 26 × 26 × 32 |
+| MaxPooling2D | 2 × 2 | 13 × 13 × 32 |
+| Conv2D | 64 Filters, 3 × 3, ReLU | 11 × 11 × 64 |
+| MaxPooling2D | 2 × 2 | 5 × 5 × 64 |
+| Flatten | Feature Vector | 1,600 |
+| Dense | 128 Neurons, ReLU | 128 |
+| Dense | 10 Neurons, Softmax | 10 |
+
+### Model Implementation
+
+```python
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import (
+    Input,
+    Conv2D,
+    MaxPooling2D,
+    Flatten,
+    Dense
+)
+
+model = Sequential([
+    Input(shape=(28, 28, 1)),
+
+    Conv2D(32, (3, 3), activation="relu"),
+    MaxPooling2D((2, 2)),
+
+    Conv2D(64, (3, 3), activation="relu"),
+    MaxPooling2D((2, 2)),
+
+    Flatten(),
+    Dense(128, activation="relu"),
+    Dense(10, activation="softmax")
+])
+```
+
+### Architecture Visualization
+
+```mermaid
+flowchart TD
+    A["Input Image: 28 x 28 x 1"]
+    A --> B["Conv2D: 32 Filters"]
+    B --> C["MaxPooling2D"]
+    C --> D["Conv2D: 64 Filters"]
+    D --> E["MaxPooling2D"]
+    E --> F["Flatten: 1600 Features"]
+    F --> G["Dense: 128 Neurons"]
+    G --> H["Softmax: 10 Classes"]
+    H --> I["Predicted Digit"]
+```
+
+### Layer Responsibilities
+
+**Convolutional Layers**
+
+Automatically learn spatial image features such as edges, curves and handwritten digit patterns.
+
+**Max-Pooling Layers**
+
+Reduce feature map dimensions while retaining strong feature responses.
+
+**Flatten Layer**
+
+Converts multidimensional feature maps into a one-dimensional feature vector.
+
+**Dense Layer**
+
+Combines extracted features to learn classification relationships.
+
+**Softmax Output Layer**
+
+Generates probability estimates for the ten digit classes.
+
+## 16. CNN Training Configuration
+
+The CNN was compiled using the Adam optimizer and sparse categorical cross-entropy loss.
+
+```python
+model.compile(
+    optimizer="adam",
+    loss="sparse_categorical_crossentropy",
+    metrics=["accuracy"]
+)
+```
+
+### Training Parameters
+
+| Parameter | Configuration |
+|---|---|
+| Optimizer | Adam |
+| Loss Function | Sparse Categorical Cross-Entropy |
+| Hidden Activation | ReLU |
+| Output Activation | Softmax |
+| Epochs | 5 |
+| Batch Size | 64 |
+| Validation Split | 10% |
+| Effective Training Samples | 54,000 |
+| Validation Samples | 6,000 |
+| Testing Samples | 10,000 |
+
+### Training Implementation
+
+```python
+history = model.fit(
+    X_train,
+    y_train,
+    epochs=5,
+    batch_size=64,
+    validation_split=0.1
+)
+```
+
+## 17. Training and Validation Analysis
+
+Training and validation accuracy were monitored across five epochs to understand model learning and generalization.
+
+Training and validation loss curves were also generated to identify potential overfitting.
+
+### Training Accuracy Visualization
+
+The accuracy curves show how the model learns classification patterns over successive training epochs.
+
+### Training Loss Visualization
+
+The loss curves provide information about prediction errors and the optimization process.
+
+A divergence between training and validation performance may indicate overfitting.
+
+## 18. CNN Model Evaluation
+
+The trained CNN was evaluated on the official MNIST test dataset containing 10,000 handwritten digit images.
+
+### Evaluation Results
+
+| Metric | Result |
+|---|---:|
+| Required Test Accuracy | 97.00% |
+| Achieved Test Accuracy | **98.87%** |
+| Accuracy Above Target | 1.87 percentage points |
+| Test Error Rate | 1.13% |
+| Correct Test Predictions | 9,887 |
+| Incorrect Test Predictions | 113 |
+| Target Status | Achieved |
+
+The CNN successfully exceeded the internship's required test accuracy.
+
+### Evaluation Techniques
+
+- Test accuracy.
+- Confusion matrix.
+- Classification report.
+- Precision, recall and F1-score.
+- Misclassified digit visualization.
+- Training and validation learning curves.
+
+## 19. SVC vs CNN — MNIST Performance Comparison
+
+Both models were evaluated using MNIST handwritten digit classification.
+
+| Metric | SVC | CNN |
+|---|---|---|
+| Category | Machine Learning | Deep Learning |
+| Input Shape | (1, 784) | (1, 28, 28, 1) |
+| Training Samples | 10,000 | 54,000 |
+| Feature Representation | Flattened Pixels | Learned Spatial Features |
+| Test Accuracy | 96.35% | **98.87%** |
+| Test Error Rate | 3.65% | **1.13%** |
+
+### Accuracy Comparison
+
+```mermaid
+xychart-beta
+    title "SVC vs CNN - MNIST Test Accuracy"
+    x-axis ["SVC", "CNN"]
+    y-axis "Accuracy (%)" 0 --> 100
+    bar [96.35, 98.87]
+```
+
+### Observations
+
+- CNN achieved a 2.52-percentage-point higher MNIST test accuracy.
+- CNN reduced the benchmark test error rate from 3.65% to 1.13%.
+- Convolutional layers allow the CNN to learn spatial relationships within images.
+- CNN was selected as the best-performing model in the observed evaluation.
+
+### Comparison Limitation
+
+The CNN was trained using more MNIST images than the SVC.
+
+Therefore, this comparison represents the practical performance of the two implemented models rather than a strictly controlled comparison using identical training dataset sizes.
+
+## 20. Model Saving and Reusability
+
+Both trained models were saved for integration into the Gradio application.
+
+### SVC Model
+
+```python
+import joblib
+
+joblib.dump(mnist_model, "digit_model.joblib")
+```
+
+### CNN Model
+
+```python
+model.save("digit_cnn.keras")
+```
+
+### Loading Saved Models
+
+```python
+import joblib
+from tensorflow import keras
+
+svc_model = joblib.load("digit_model.joblib")
+
+cnn_model = keras.models.load_model(
+    "digit_cnn.keras",
+    compile=False
+)
+```
+
+The models are loaded when the application starts and reused for subsequent prediction requests.
+
+---
+
+# 🖥️ FINAL APPLICATION
+
+## 21. Dual-Model Gradio Application
+
+The original Gradio application was upgraded to support both traditional machine learning and deep learning models.
+
+### Final Application Features
+
+- Interactive handwritten digit drawing.
+- Image upload recognition.
+- SVC and CNN model selection.
+- Shared image preprocessing pipeline.
+- Automatic model-specific input reshaping.
+- Top-3 predicted digit classes.
+- Prediction probability scores.
+- User-friendly status messages.
+- Input validation and error handling.
+- Reusable pretrained models.
+
+### Application Architecture
 
 ```mermaid
 flowchart TD
     A[User Input] --> B[Draw Digit]
     A --> C[Upload Image]
+
     B --> D[Input Validation]
     C --> D
-    D --> E{Valid Input?}
+
+    D --> E{Valid Image?}
+
     E -->|No| F[Display Error Message]
     E -->|Yes| G[Image Preprocessing]
-    G --> H[784 Normalized Features]
-    H --> I[Pretrained SVC Model]
-    I --> J[Probability Estimation]
-    J --> K[Top 3 Predictions]
-    K --> L[Display Results]
+
+    G --> H[Normalized 28 x 28 Image]
+    H --> I{Select Model}
+
+    I -->|SVC| J["Reshape: 1 x 784"]
+    I -->|CNN| K["Reshape: 1 x 28 x 28 x 1"]
+
+    J --> L[SVC Prediction]
+    K --> M[CNN Prediction]
+
+    L --> N[Class Probabilities]
+    M --> N
+
+    N --> O[Top 3 Predictions]
+    O --> P[Gradio Output]
 ```
 
-The trained model is loaded once when the application starts, avoiding unnecessary model loading during each prediction request.
+## 22. Model Selection and Prediction
 
-## 🖼️ 15. Image Preprocessing Pipeline
-
-Real-world handwritten images may have different dimensions, backgrounds, orientations, stroke thicknesses and lighting conditions.
-
-Therefore, input images must be transformed into a consistent format before being passed to the machine learning model.
-
-### Required Input Format
-
-| Property | Required Format |
-|---|---|
-| Image Dimensions | 28 × 28 |
-| Colour Format | Grayscale |
-| Background Colour | Black |
-| Digit Colour | White |
-| Pixel Range | 0–1 |
-| Number of Features | 784 |
-| Model Input Shape | (1, 784) |
-
-### Basic Preprocessing Workflow
-
-1. Validate the input image.
-2. Extract the composite image from the Gradio sketchpad.
-3. Handle transparent backgrounds.
-4. Convert the image to grayscale.
-5. Detect the background colour.
-6. Invert colours when necessary.
-7. Detect empty or invalid images.
-8. Resize the image to 28 × 28 pixels.
-9. Normalize pixel intensities between 0 and 1.
-10. Flatten the image into 784 numerical features.
-
-The initial preprocessing configuration achieved 70% accuracy during real-world handwritten digit testing.
-
-## 🔬 16. Advanced Image Preprocessing and Optimization
-
-Initial real-world testing revealed a considerable difference between MNIST test accuracy and real-world handwritten digit recognition accuracy.
-
-Multiple preprocessing techniques were explored to make user-generated handwritten digits more similar to the original MNIST training images.
-
-### Preprocessing Techniques Explored
-
-**Contrast Enhancement**
-
-Improves the distinction between the handwritten digit and its background.
-
-**Background Noise Removal**
-
-Removes low-intensity pixels that may interfere with digit recognition.
-
-**Bounding Box Detection**
-
-Identifies the boundaries of the handwritten digit.
-
-**Image Cropping**
-
-Removes unnecessary empty space surrounding the digit.
-
-**Aspect Ratio Preservation**
-
-Resizes the digit without unnecessarily stretching or distorting its original shape.
-
-**MNIST-Style Padding**
-
-Places the resized digit inside a 28 × 28 black canvas.
-
-**Centre-of-Mass Alignment**
-
-Uses the weighted centre of the digit to align it towards the centre of the image.
-
-**Normalization and Flattening**
-
-Converts pixel intensities to the range of 0–1 and transforms the image into a numerical array of shape (1, 784).
-
-### Experimental Preprocessing Workflow
-
-```mermaid
-flowchart TD
-    A[Original Image] --> B[Grayscale Conversion]
-    B --> C[Background Detection]
-    C --> D[Colour Inversion if Required]
-    D --> E[Bounding Box Detection]
-    E --> F[Crop Digit]
-    F --> G[Resize with Aspect Ratio]
-    G --> H[28 x 28 Canvas]
-    H --> I[Digit Centering]
-    I --> J[Pixel Normalization]
-    J --> K[Flatten to 784 Features]
-    K --> L[Model Prediction]
-```
-
-### Iterative Optimization
-
-The first advanced preprocessing experiment reduced real-world accuracy from 70% to 45%.
-
-This demonstrated that applying additional image transformations does not necessarily improve classification performance.
-
-Following further preprocessing optimization and experimentation, the final configuration achieved **85% real-world accuracy**.
-
-The optimization focused on improving the input representation rather than retraining the original SVC model.
-
-## 🎨 17. Gradio Web Interface
-
-The application provides two separate input methods.
-
-### Draw Digit
-
-Users can draw a single handwritten digit directly on the interactive canvas.
-
-The application processes the drawing and generates the top three predicted digits with their respective probability scores.
-
-### Upload Image
-
-Users can upload an existing image containing a handwritten digit.
-
-The uploaded image is validated and processed using the preprocessing pipeline before prediction.
-
-### Prediction Probabilities
-
-The application uses the SVC model's `predict_proba()` method to generate probability estimates for all ten digit classes.
+The application provides a dropdown menu that allows users to select their preferred classification model.
 
 ```python
-probabilities = model.predict_proba(processed_image)[0]
-
-results = {
-    str(digit): float(probability)
-    for digit, probability in zip(
-        model.classes_,
-        probabilities
-    )
-}
+gr.Dropdown(
+    choices=["SVC", "CNN"],
+    value="CNN",
+    label="Select Classification Model"
+)
 ```
 
-The Gradio Label component displays the three classes with the highest estimated probabilities.
+### SVC Prediction
+
+```python
+model_input = processed_image.reshape(1, 784)
+
+probabilities = svc_model.predict_proba(
+    model_input
+)[0]
+```
+
+### CNN Prediction
+
+```python
+model_input = processed_image.reshape(
+    1, 28, 28, 1
+)
+
+probabilities = cnn_model.predict(
+    model_input,
+    verbose=0
+)[0]
+```
+
+The application displays the three classes with the highest estimated probabilities.
 
 ```python
 gr.Label(
@@ -503,212 +721,259 @@ gr.Label(
 )
 ```
 
-These probability estimates provide additional information about model confidence but do not guarantee prediction correctness.
+Prediction probabilities provide additional information about model confidence but do not guarantee prediction correctness.
 
-## 🛡️ 18. Error Handling and Input Validation
+## 23. Error Handling and Input Validation
 
-The application includes error-handling mechanisms to improve reliability and prevent invalid user inputs from crashing the prediction process.
+The application includes input validation and exception handling to improve usability.
 
 | Error Scenario | Application Response |
 |---|---|
-| Empty Drawing Canvas | Request the user to draw a visible digit |
-| No Uploaded Image | Request the user to upload an image |
+| Empty Drawing Canvas | Request a visible handwritten digit |
+| No Uploaded Image | Request an image upload |
 | Invalid File Format | Display an invalid image message |
 | Corrupted Image | Display an image processing error |
-| Missing Model File | Display a model unavailable message |
+| Missing SVC Model | Display an SVC unavailable message |
+| Missing CNN Model | Display a CNN unavailable message |
 | Unexpected Prediction Error | Display a friendly error message |
 
-Python exception-handling mechanisms are used to manage unexpected errors and improve the overall user experience.
+---
 
-## 📊 19. Real-World Accuracy Evaluation
+# 📊 FINAL PERFORMANCE EVALUATION
 
-The handwritten digit recognition application was evaluated using 20 manually drawn handwritten digits to assess its performance on real-world user-generated inputs.
+## 24. Week 4 Real-World Handwritten Digit Testing
 
-### Initial Real-World Testing Results
+Both models were evaluated using 20 handwritten digit inputs, covering digits 0 through 9 twice.
 
-| Metric | Result |
-|---|---:|
-| Total Handwritten Samples | 20 |
-| Correct Predictions | 14 |
-| Incorrect Predictions | 6 |
-| Real-World Accuracy | 70.00% |
+The purpose of this evaluation was to compare the practical recognition performance of the SVC and CNN models on user-generated handwriting.
 
-### Initial Digit-Wise Performance
+### Complete Digit-Wise Results
 
-| Actual Digit | Attempt 1 | Attempt 2 | Correct Predictions |
-|---:|---:|---:|---:|
-| 0 | 0 | 0 | 2/2 |
-| 1 | 1 | 1 | 2/2 |
-| 2 | 2 | 2 | 2/2 |
-| 3 | 3 | 3 | 2/2 |
-| 4 | 4 | 4 | 2/2 |
-| 5 | 5 | 5 | 2/2 |
-| 6 | 6 | 6 | 2/2 |
-| 7 | 3 | 3 | 0/2 |
-| 8 | 4 | 9 | 0/2 |
-| 9 | 3 | 3 | 0/2 |
+| Actual Digit | SVC Attempt 1 | SVC Attempt 2 | CNN Attempt 1 | CNN Attempt 2 |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 0 |
+| 1 | 8 | 1 | 1 | 1 |
+| 2 | 2 | 2 | 2 | 2 |
+| 3 | 3 | 5 | 3 | 3 |
+| 4 | 4 | 4 | 4 | 4 |
+| 5 | 3 | 5 | 5 | 5 |
+| 6 | 5 | 2 | 6 | 6 |
+| 7 | 2 | 2 | 2 | 7 |
+| 8 | 8 | 8 | 8 | 8 |
+| 9 | 3 | 3 | 3 | 9 |
 
-### Initial Observations
+### Digit-Wise Correct Predictions
 
-- Digits 0 through 6 were correctly classified in both attempts.
-- Digits 7, 8 and 9 were incorrectly classified in both attempts.
-- Variations in handwriting, digit positioning, stroke thickness and image proportions may contribute to incorrect predictions.
-- Real-world accuracy was lower than MNIST test accuracy, potentially due to differences between training data and user-generated images.
+| Digit | SVC Correct | CNN Correct |
+|---:|---:|---:|
+| 0 | 2/2 | 2/2 |
+| 1 | 1/2 | 2/2 |
+| 2 | 2/2 | 2/2 |
+| 3 | 1/2 | 2/2 |
+| 4 | 2/2 | 2/2 |
+| 5 | 1/2 | 2/2 |
+| 6 | 0/2 | 2/2 |
+| 7 | 0/2 | 1/2 |
+| 8 | 2/2 | 2/2 |
+| 9 | 0/2 | 1/2 |
+| **Total** | **11/20** | **18/20** |
 
-### Final Real-World Testing Results
+### Real-World Accuracy Results
 
-Following further image preprocessing optimization, the application was evaluated again.
-
-| Evaluation Metric | Initial Preprocessing | Optimized Preprocessing |
+| Evaluation Metric | SVC | CNN |
 |---|---:|---:|
 | Total Samples | 20 | 20 |
-| Correct Predictions | 14 | 17 |
-| Incorrect Predictions | 6 | 3 |
-| Real-World Accuracy | 70.00% | **85.00%** |
-| Error Rate | 30.00% | 15.00% |
+| Correct Predictions | 11 | **18** |
+| Incorrect Predictions | 9 | **2** |
+| Real-World Accuracy | 55% | **90%** |
+| Error Rate | 45% | **10%** |
 
-### Final Accuracy Calculation
+### Accuracy Calculation
 
 ```python
-correct_predictions = 17
-total_predictions = 20
+total_samples = 20
 
-accuracy = (
-    correct_predictions / total_predictions
-) * 100
+svc_correct = 11
+cnn_correct = 18
 
-print(f"Real-World Accuracy: {accuracy:.2f}%")
+svc_accuracy = svc_correct / total_samples * 100
+cnn_accuracy = cnn_correct / total_samples * 100
+
+print(f"SVC Accuracy: {svc_accuracy:.2f}%")
+print(f"CNN Accuracy: {cnn_accuracy:.2f}%")
 ```
 
 Output:
 
 ```text
-Real-World Accuracy: 85.00%
+SVC Accuracy: 55.00%
+CNN Accuracy: 90.00%
 ```
 
-### Final Observations
+## 25. Real-World Misclassification Analysis
 
-- The optimized preprocessing configuration correctly classified 17 out of 20 handwritten digits.
-- Observed real-world recognition accuracy increased from 70% to 85%.
-- The number of incorrect predictions decreased from 6 to 3.
-- The observed classification error rate decreased by 50% relative to the initial evaluation.
-- The improvement was achieved without retraining the original SVC model.
-- Further evaluation on a larger collection of handwritten images is required to establish generalization performance.
+### SVC Misclassifications
 
-## 📈 20. Preprocessing Optimization and Performance Comparison
+| Actual Digit | Predicted Digit | Occurrences |
+|---:|---:|---:|
+| 1 | 8 | 1 |
+| 3 | 5 | 1 |
+| 5 | 3 | 1 |
+| 6 | 5 | 1 |
+| 6 | 2 | 1 |
+| 7 | 2 | 2 |
+| 9 | 3 | 2 |
 
-Multiple image preprocessing configurations were evaluated to improve real-world handwritten digit recognition accuracy.
+The SVC struggled particularly with handwritten representations of digits 6, 7 and 9.
 
-### Experimental Results
+### CNN Misclassifications
 
-| Experiment | Correct Predictions | Incorrect Predictions | Accuracy |
-|---|---:|---:|---:|
-| Initial Preprocessing | 14/20 | 6 | 70.00% |
-| First Advanced Preprocessing Experiment | 9/20 | 11 | 45.00% |
-| Final Optimized Preprocessing | 17/20 | 3 | **85.00%** |
+| Actual Digit | Predicted Digit | Occurrences |
+|---:|---:|---:|
+| 7 | 2 | 1 |
+| 9 | 3 | 1 |
+
+The CNN correctly classified all ten handwritten digits in the second testing round.
+
+### Observations
+
+- CNN correctly recognized seven more handwritten inputs than SVC.
+- CNN achieved higher observed recognition accuracy across the tested handwriting samples.
+- CNN successfully classified both representations of digit 6, which SVC failed to recognize.
+- CNN reduced the number of incorrect predictions from nine to two.
+- Similar handwritten shapes remain a challenge for both classification models.
+
+## 26. Final Model Performance Comparison
+
+| Evaluation Metric | SVC | CNN |
+|---|---:|---:|
+| MNIST Test Accuracy | 96.35% | **98.87%** |
+| Week 4 Real-World Accuracy | 55.00% | **90.00%** |
+| Correct Real-World Predictions | 11/20 | **18/20** |
+| Incorrect Real-World Predictions | 9 | **2** |
+| Real-World Error Rate | 45% | **10%** |
 
 ### Performance Visualization
 
 ```mermaid
 xychart-beta
-    title "Real-World Preprocessing Accuracy Comparison"
-    x-axis ["Initial", "First Advanced", "Optimized"]
+    title "Final SVC vs CNN Performance"
+    x-axis ["SVC MNIST", "CNN MNIST", "SVC Real World", "CNN Real World"]
     y-axis "Accuracy (%)" 0 --> 100
-    bar [70, 45, 85]
+    bar [96.35, 98.87, 55, 90]
 ```
-
-### Overall Model Performance
-
-| Evaluation | Accuracy |
-|---|---:|
-| Scikit-learn Digits Test Accuracy | 98.61% |
-| MNIST Test Accuracy | 96.35% |
-| Initial Real-World Accuracy | 70.00% |
-| First Advanced Preprocessing Accuracy | 45.00% |
-| Final Real-World Accuracy | **85.00%** |
 
 ### Performance Improvements
 
 | Improvement Metric | Result |
 |---|---:|
-| Absolute Accuracy Improvement | +15 percentage points |
-| Relative Accuracy Improvement | 21.43% |
-| Relative Reduction in Misclassifications | 50.00% |
-| Additional Correct Predictions | 3 |
-| Improvement Over First Advanced Experiment | +40 percentage points |
+| MNIST Accuracy Advantage | +2.52 percentage points |
+| Real-World Accuracy Advantage | +35 percentage points |
+| Relative Real-World Accuracy Increase | 63.64% |
+| Relative Real-World Error Reduction | 77.78% |
+| Additional Correct Predictions | 7 |
 
-### Experimental Analysis
+### Best Performing Model
 
-The initial preprocessing configuration achieved 70% real-world recognition accuracy.
+**Convolutional Neural Network (CNN)**
 
-The first advanced preprocessing experiment reduced accuracy to 45%, suggesting that additional image transformations do not necessarily improve classification performance.
+The CNN achieved the highest observed accuracy on both the MNIST test dataset and the Week 4 real-world handwriting evaluation.
 
-Possible reasons include changes in stroke thickness, pixel intensity distribution, digit proportions and the removal of useful visual information.
+## 27. Complete Project Performance Journey
 
-Following further preprocessing optimization, the application achieved 85% real-world accuracy, correctly classifying 17 out of 20 handwritten digits.
+| Week | Evaluation | Accuracy |
+|---|---|---:|
+| Week 2 | SVC Cross-Validation | 98.61% |
+| Week 2 | SVC Digits Test | 98.61% |
+| Week 2 | SVC MNIST Test | 96.35% |
+| Week 3 | Initial Preprocessing | 70.00% |
+| Week 3 | First Advanced Preprocessing | 45.00% |
+| Week 3 | Optimized Preprocessing | 85.00% |
+| Week 4 | CNN MNIST Test | **98.87%** |
+| Week 4 | SVC Real-World Test | 55.00% |
+| Week 4 | CNN Real-World Test | **90.00%** |
 
-### Key Learnings
+### Important Evaluation Note
 
-- More complex preprocessing does not always produce better results.
-- Excessive image transformations may negatively affect important visual features.
-- Preprocessing techniques should be evaluated experimentally.
-- Improving input data representation can improve recognition performance without modifying the underlying machine learning model.
-- Unsuccessful experiments provide useful information for further optimization.
-- Real-world testing is essential for understanding practical model performance.
+The Week 3 SVC real-world accuracy of 85% and Week 4 SVC accuracy of 55% represent separate evaluation sessions.
 
-### Evaluation Limitations
+Handwriting styles, input samples and digit positioning may influence recognition performance.
 
-Each real-world evaluation contained only 20 handwritten samples.
-
-Differences in handwriting between test runs may influence the observed accuracy. A larger fixed test dataset should be used for a more controlled comparison of preprocessing configurations.
-
-### Conclusion
-
-The final optimized preprocessing configuration achieved the highest observed real-world accuracy of 85%, representing an improvement of 15 percentage points over the initial configuration.
-
-This experiment demonstrates the importance of iterative testing, error analysis and data-centric optimization in machine learning application development.
+The Week 4 results provide the direct comparison between the two models. The small sample size limits the extent to which these results can be generalized.
 
 ---
 
-## 📷 21. Project Visualizations and Application Demo
+# 📷 APPLICATION SCREENSHOTS AND DEMONSTRATION
 
-### Week 1 Visualizations
+## 28. Project Visualizations
 
-- Sample handwritten digit images.
-- KNN accuracy comparison.
-- Actual versus predicted digit classifications.
+### Week 3 — Preprocessing Optimization
 
-### Week 2 Visualizations
+![Preprocessing Accuracy Comparison](screenshots/preprocessing_accuracy_comparison.png)
 
-- Four-model cross-validation comparison.
-- Confusion matrix.
-- Misclassification analysis.
-- Misclassified handwritten digit gallery.
-- MNIST sample images.
-- MNIST prediction gallery.
+### Week 4 — CNN Training and Validation Accuracy
 
-### Week 3 Visualizations
+![CNN Training Accuracy](screenshots/cnn_training_accuracy.png)
 
-- Original versus preprocessed handwritten images.
-- Gradio drawing interface.
-- Image upload interface.
-- Top-3 prediction results.
-- Real-world accuracy evaluation.
-- Preprocessing accuracy comparison.
+### CNN Training and Validation Loss
 
-The application interface and prediction results demonstrate how the trained machine learning model can be integrated into an interactive system for practical handwritten digit recognition.
+![CNN Training Loss](screenshots/cnn_training_loss.png)
+
+### CNN Confusion Matrix
+
+![CNN Confusion Matrix](screenshots/cnn_confusion_matrix.png)
+
+### SVC vs CNN Test Accuracy
+
+![Model Test Accuracy Comparison](screenshots/svc_vs_cnn_accuracy.png)
+
+### Final Model Performance Comparison
+
+![Final Model Comparison](screenshots/final_model_comparison.png)
+
+## 29. Application Screenshots
+
+### Handwritten Digit Recognition using SVC
+
+![SVC Application](screenshots/svc_application.png)
+
+### Handwritten Digit Recognition using CNN
+
+![CNN Application](screenshots/cnn_application.png)
+
+### Image Upload Recognition
+
+![Image Upload Interface](screenshots/upload_interface.png)
+
+### Image Preprocessing
+
+![Image Preprocessing Comparison](screenshots/preprocessing_comparison.png)
+
+## 30. Demo Video
+
+The project demonstration covers:
+
+- Interactive handwritten digit drawing.
+- SVC model predictions.
+- CNN model predictions.
+- Switching between classification models.
+- Image upload recognition.
+- Final performance comparison.
+
+**Demo Video:** [Add final demo video link here]
 
 ---
 
-## 🚀 22. Installation and Setup
+# 🚀 INSTALLATION AND USAGE
+
+## 31. Installation and Setup
 
 ### Prerequisites
 
-- Python
-- Git
-- Jupyter Notebook
-- Required Python libraries
-- Saved `digit_model.joblib` model
+- Python environment compatible with TensorFlow and Scikit-learn.
+- Git.
+- Required Python libraries.
+- Saved SVC and CNN models.
 
 ### Step 1: Clone the Repository
 
@@ -722,7 +987,7 @@ git clone https://github.com/Samarthpatil75/Week1-Handwritten-Digit-Classificati
 cd Week1-Handwritten-Digit-Classification
 ```
 
-### Step 3: Create a Virtual Environment (Optional)
+### Step 3: Create a Virtual Environment
 
 ```bash
 python -m venv venv
@@ -743,36 +1008,33 @@ source venv/bin/activate
 ### Step 4: Install Dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-Alternatively, install the libraries manually:
+Alternatively, install the required libraries manually:
 
 ```bash
-pip install numpy pandas matplotlib scikit-learn joblib jupyter gradio pillow scipy
+python -m pip install numpy pandas matplotlib scikit-learn tensorflow joblib gradio pillow scipy jupyter
 ```
 
-### Step 5: Run the Jupyter Notebooks
+### Step 5: Verify Model Files
 
-```bash
-jupyter notebook
+Ensure that the following files are available in the same directory as `app.py`:
+
+```text
+digit_model.joblib
+digit_cnn.keras
 ```
 
-Open the required notebook and execute all cells.
+If the saved models are unavailable, execute the corresponding training notebooks to generate them.
 
-An internet connection is required when downloading MNIST for the first time.
-
-### Step 6: Launch the Gradio Application
-
-Ensure that `digit_model.joblib` is available in the same directory as `app.py`.
+### Step 6: Run the Application
 
 ```bash
 python app.py
 ```
 
-The application will start on a local server.
-
-Open the URL displayed in the terminal, typically:
+Open the local URL displayed in the terminal:
 
 ```text
 http://127.0.0.1:7860
@@ -780,35 +1042,35 @@ http://127.0.0.1:7860
 
 ### Step 7: Use the Application
 
-1. Open the Draw Digit or Upload Image tab.
+1. Select the Draw Digit or Upload Image tab.
 2. Draw or upload a single handwritten digit.
-3. Click the Submit button.
-4. View the predicted digit and top-three probability scores.
-5. Clear the input and repeat with another digit.
+3. Select SVC or CNN from the dropdown menu.
+4. Click Submit.
+5. View the top-three predicted digit classes.
+6. Switch between models to compare their predictions.
 
-## 📦 23. Project Dependencies
-
-The project uses the following Python libraries:
+## 32. Project Dependencies
 
 ```text
 numpy
 pandas
 matplotlib
 scikit-learn
+tensorflow
 joblib
-jupyter
 gradio
 pillow
 scipy
+jupyter
 ```
 
-Dependencies are managed through the `requirements.txt` file.
+Dependencies are managed through `requirements.txt`.
 
-For reliable model loading, the installed Scikit-learn version should match the version used to train and serialize the original model.
+For reliable model loading and reproducibility, use library versions compatible with the original training environment, particularly TensorFlow, Scikit-learn and Joblib.
 
-SciPy is used for experimental advanced image alignment and may not be required by every preprocessing configuration.
+Only load serialized model files from trusted sources.
 
-## 📁 24. Project Structure
+## 33. Project Structure
 
 ```text
 Week1-Handwritten-Digit-Classification/
@@ -816,10 +1078,27 @@ Week1-Handwritten-Digit-Classification/
 ├── Week1_Handwritten_Digit_Classification.ipynb
 ├── Week2_Model_Comparison_MNIST.ipynb
 ├── Week3_Preprocessing_Test.ipynb
+├── Week4_CNN_Model_Comparison.ipynb
 │
 ├── app.py
 ├── digit_model.joblib
+├── digit_cnn.keras
 ├── requirements.txt
+│
+├── screenshots/
+│   ├── drawing_interface.png
+│   ├── prediction_result.png
+│   ├── upload_interface.png
+│   ├── preprocessing_comparison.png
+│   ├── preprocessing_accuracy_comparison.png
+│   ├── cnn_training_accuracy.png
+│   ├── cnn_training_loss.png
+│   ├── cnn_confusion_matrix.png
+│   ├── cnn_misclassified_digits.png
+│   ├── svc_vs_cnn_accuracy.png
+│   ├── final_model_comparison.png
+│   ├── svc_application.png
+│   └── cnn_application.png
 │
 └── README.md
 ```
@@ -828,144 +1107,157 @@ Week1-Handwritten-Digit-Classification/
 
 | File | Description |
 |---|---|
-| Week 1 Notebook | Initial handwritten digit classification using KNN |
-| Week 2 Notebook | Model comparison, cross-validation and MNIST classification |
-| Week 3 Notebook | Image preprocessing and prediction testing |
-| app.py | Main Gradio web application |
-| digit_model.joblib | Serialized MNIST SVC model |
-| requirements.txt | Required Python dependencies |
+| Week 1 Notebook | Initial KNN classification |
+| Week 2 Notebook | Model comparison and MNIST classification |
+| Week 3 Notebook | Image preprocessing and application testing |
+| Week 4 Notebook | CNN development and final model comparison |
+| app.py | Dual-model Gradio application |
+| digit_model.joblib | Trained SVC model |
+| digit_cnn.keras | Trained CNN model |
+| requirements.txt | Python dependencies |
+| screenshots/ | Project charts and application screenshots |
 | README.md | Complete project documentation |
 
 ---
 
-## 🎓 25. Learning Outcomes
+# 🎓 LEARNING OUTCOMES AND FUTURE SCOPE
 
-Through this project, I gained practical experience in the following areas.
+## 34. Learning Outcomes
 
 ### Machine Learning
 
-- Supervised machine learning algorithms.
-- Classification model development.
+- Supervised classification.
+- K-Nearest Neighbours.
+- Logistic Regression.
+- Support Vector Machines.
+- Random Forest.
 - Hyperparameter comparison.
-- Five-fold cross-validation.
-- Feature scaling and Scikit-learn Pipelines.
-- Preventing data leakage during preprocessing.
-- Confusion matrix interpretation.
-- Model error analysis.
-- Model selection and evaluation.
-- Model serialization and reusability.
+- Cross-validation.
+- Feature scaling.
+- Confusion matrix analysis.
+- Model selection.
+- Model serialization.
+
+### Deep Learning
+
+- Artificial neural network fundamentals.
+- Convolutional Neural Networks.
+- Convolution and feature extraction.
+- Max-pooling operations.
+- Dense neural network layers.
+- ReLU and Softmax activation functions.
+- Adam optimization.
+- Sparse categorical cross-entropy.
+- Epochs and batch sizes.
+- Training and validation analysis.
+- Overfitting identification.
+- Keras model serialization.
 
 ### Image Processing
 
-- Digital image representation.
-- Grayscale image conversion.
-- Image resizing and normalization.
-- Background colour detection.
-- Image inversion.
-- Contrast enhancement.
+- Grayscale conversion.
+- Image normalization.
+- Background detection.
+- Colour inversion.
 - Bounding box detection.
-- Image cropping and centering.
+- Image cropping and resizing.
 - Aspect ratio preservation.
-- Experimental centre-of-mass alignment.
+- Image centering.
+- Experimental noise removal.
+- Input representation optimization.
 
 ### Application Development
 
-- Interactive web application development using Gradio.
+- Gradio interface development.
 - Machine learning model integration.
-- Image upload and drawing interfaces.
-- Prediction probability estimation.
-- Input validation and exception handling.
+- Deep learning model integration.
+- Dynamic model selection.
+- Drawing and upload functionality.
+- Probability visualization.
+- Error handling.
 - Dependency management.
-- Local application execution.
 
 ### Experimental Analysis
 
-- Real-world model performance evaluation.
-- Preprocessing configuration comparison.
-- Identifying unsuccessful optimization techniques.
-- Iterative performance improvement.
-- Understanding differences between benchmark and real-world data.
-- Data-centric machine learning optimization.
-- Measuring accuracy improvement and error reduction.
+- Benchmark model evaluation.
+- Real-world model evaluation.
+- Preprocessing experimentation.
+- Model performance comparison.
+- Misclassification analysis.
+- Understanding unsuccessful experiments.
+- Measuring accuracy improvements.
+- Recognizing evaluation limitations.
 
-### Professional Development
+## 35. Current Limitations
 
-- Version control using GitHub.
-- Technical documentation.
-- Machine learning project organization.
-- Experimental result interpretation.
-- Problem-solving and debugging.
-- End-to-end machine learning application development.
+- The application recognizes a single handwritten digit at a time.
+- The SVC and CNN were trained using different training dataset sizes.
+- Real-world testing was conducted using only 20 handwritten samples per model.
+- Different handwriting styles may influence prediction accuracy.
+- Complex backgrounds and poor lighting may affect uploaded images.
+- Prediction probabilities do not guarantee classification correctness.
+- The CNN still misclassified two real-world handwritten samples.
+- The application is designed for local execution unless separately deployed.
 
-## ⚠️ 26. Current Limitations
+## 36. Future Improvements
 
-- The SVC model was trained using only 10,000 MNIST training images.
-- The application is designed to recognize a single digit at a time.
-- Unusual handwriting styles may reduce prediction accuracy.
-- Complex backgrounds and poor lighting may affect uploaded image predictions.
-- The final observed real-world accuracy is 85%, leaving opportunities for further improvement.
-- Real-world evaluation was conducted using a limited sample of 20 handwritten digits per experiment.
-- Differences between handwritten test samples may influence preprocessing comparisons.
-- Prediction probabilities do not guarantee correct classifications.
-- The application currently runs locally unless hosted on an external platform.
+- Train both models using identical dataset sizes for controlled comparison.
+- Evaluate both models using a larger fixed handwriting dataset.
+- Implement image augmentation.
+- Experiment with rotation, translation and scaling.
+- Optimize CNN architecture and hyperparameters.
+- Explore Dropout and regularization techniques.
+- Improve recognition of difficult handwritten digits.
+- Implement multiple-digit recognition.
+- Add Fashion-MNIST clothing classification.
+- Add prediction history and analytics.
+- Measure inference latency and computational efficiency.
+- Deploy the application using Hugging Face Spaces.
+- Develop a FastAPI backend for model inference.
+- Develop a customized React frontend.
+- Explore model monitoring and MLOps practices.
 
-## 🔮 27. Future Improvements
+## 37. Internship Progress
 
-- Hyperparameter optimization using GridSearchCV.
-- Training on the complete MNIST training dataset.
-- Data augmentation using rotations, translations and scaling.
-- Implementing deep learning using Convolutional Neural Networks.
-- Improving recognition of difficult handwritten digits.
-- Evaluating the application on a larger real-world dataset.
-- Creating a fixed benchmark dataset for preprocessing experiments.
-- Improving image noise removal and preprocessing.
-- Adding multiple-digit recognition.
-- Adding prediction history and analytics.
-- Deploying the application publicly using Hugging Face Spaces.
-- Improving the web application interface and user experience.
-- Supporting real-time handwritten digit predictions.
-- Comparing traditional machine learning models with deep learning models.
-
-## 📍 28. Internship Progress
-
-| Week | Task | Status |
+| Week | Task | Implementation Status |
 |---|---|---|
 | Week 1 | Handwritten Digit Classification using KNN | Completed |
 | Week 2 | Model Comparison and MNIST Classification | Completed |
-| Week 3 | Gradio Web Application Development | Developed and Evaluated |
-| Week 3 Stretch Goal | Image Preprocessing and Accuracy Optimization | Evaluated |
+| Week 3 | Interactive Gradio Application | Completed |
+| Week 3 Stretch Goal | Image Preprocessing Optimization | Evaluated |
+| Week 4 | CNN Development and Model Evaluation | Completed |
+| Week 4 | Dual-Model Application and Real-World Testing | Implemented and Evaluated |
 
 ### Major Achievements
 
 - Achieved 98.61% accuracy on the Scikit-learn Digits dataset.
-- Achieved 96.35% accuracy on the MNIST dataset.
-- Exceeded the MNIST accuracy requirement by 3.35 percentage points.
-- Developed an interactive handwritten digit recognition application.
-- Integrated a pretrained SVC model with Gradio.
-- Improved observed real-world accuracy from 70% to 85%.
-- Reduced observed real-world classification errors by 50%.
-- Optimized image preprocessing without retraining the SVC model.
-- Documented both successful and unsuccessful machine learning experiments.
+- Achieved 96.35% MNIST test accuracy using SVC.
+- Improved Week 3 observed real-world accuracy from 70% to 85% through preprocessing experimentation.
+- Developed a CNN using TensorFlow and Keras.
+- Achieved 98.87% CNN MNIST test accuracy.
+- Exceeded the required CNN accuracy target.
+- Integrated SVC and CNN into one interactive application.
+- Achieved 90% CNN real-world handwritten digit recognition accuracy.
+- Observed a 35-percentage-point real-world accuracy advantage over SVC in Week 4.
+- Reduced observed real-world classification errors by 77.78% compared with SVC.
 
-## 🏁 29. Conclusion
+## 38. Conclusion
 
-This project successfully demonstrates the development of an end-to-end handwritten digit recognition system using machine learning and interactive web application technologies.
+This project demonstrates the complete development lifecycle of an end-to-end handwritten digit recognition system using Machine Learning, Deep Learning and interactive application development.
 
-During Week 1, the project established the fundamentals of handwritten digit classification using K-Nearest Neighbours.
+The project began with basic KNN classification and progressed through traditional machine learning model comparison, cross-validation, feature scaling and MNIST classification.
 
-During Week 2, multiple classification algorithms were compared, and the Support Vector Classifier achieved the highest cross-validation accuracy of 98.61%.
+Support Vector Classifier achieved 96.35% MNIST test accuracy and was integrated into an interactive Gradio application.
 
-The selected classifier achieved 98.61% accuracy on the Scikit-learn Digits dataset and 96.35% accuracy on the MNIST dataset, exceeding the internship's required performance target.
+Image preprocessing experiments demonstrated the importance of input representation, with Week 3 observed real-world accuracy increasing from 70% to 85% after further optimization.
 
-During Week 3, the trained MNIST model was integrated into an interactive Gradio web application supporting handwritten digit drawing, image uploading, prediction probabilities and error handling.
+During Week 4, a Convolutional Neural Network was developed using TensorFlow and Keras. The CNN achieved **98.87% MNIST test accuracy**, exceeding the required 97% accuracy target.
 
-Initial real-world testing achieved 70% accuracy. The first advanced preprocessing experiment reduced accuracy to 45%, demonstrating that more complex preprocessing does not necessarily improve model performance.
+In the final real-world evaluation, the CNN achieved **90% accuracy**, compared with 55% for the SVC model. This represents an observed 35-percentage-point accuracy advantage and a 77.78% relative reduction in classification errors.
 
-Through further experimentation and preprocessing optimization, the final application achieved **85% real-world accuracy**, representing an observed improvement of 15 percentage points and a 50% reduction in classification errors.
+Both models were integrated into a single Gradio application, allowing users to switch between traditional machine learning and deep learning approaches.
 
-The improvement was achieved without retraining the underlying SVC model, demonstrating the potential of data-centric machine learning and effective image preprocessing.
-
-This project strengthened my practical understanding of the complete machine learning lifecycle, including data exploration, model training, model evaluation, image preprocessing, application development, experimental analysis and performance optimization.
+This project strengthened my practical understanding of machine learning, deep learning, image preprocessing, experimental analysis, model evaluation and end-to-end AI application development.
 
 ---
 
@@ -973,7 +1265,7 @@ This project strengthened my practical understanding of the complete machine lea
 
 **Samarth Patil**
 
-Machine Learning Engineering Intern – SkillMe
+Machine Learning Engineering Intern — SkillMe
 
 Artificial Intelligence & Data Science Engineering Student
 
@@ -986,4 +1278,4 @@ Artificial Intelligence & Data Science Engineering Student
 
 If you found this project interesting or helpful, consider giving the repository a star.
 
-**Learning by Building | Machine Learning | Artificial Intelligence | Data Science**
+**Learning by Building | Artificial Intelligence | Machine Learning | Deep Learning | Data Science**
